@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-soft: #ffffe3;
+  --lavender-calm: #d3d3ff;
+  --mint-fresh: #adebb3;
+  --text-dark: #2e4540;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #333;
+  background-color: var(--lavender-calm);
+}
+button,
+input,
+textarea {
+  font-family: inherit;
+}
