@@ -63,12 +63,18 @@ export default function LoginPage({ onForgotPassword, onSignUp }) {
           <p className="mt-2 text-sm text-slate-600">
             Transportation Monitoring and Management System
           </p>
+
+          <p className="mt-3 text-xs font-semibold tracking-widest text-[var(--text-dark)]">
+            DEVELOPED BY OUSIOTHERA
+          </p>
         </div>
 
         {/* Login Card */}
         <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8">
           <div className="mb-6">
-            <h2 className="text-2xl font-bold text-slate-800">Welcome back</h2>
+            <h2 className="text-2xl font-bold text-slate-800">
+              Welcome back
+            </h2>
 
             <p className="mt-1 text-sm text-slate-500">
               Sign in to access your BaoTrack account.
@@ -200,8 +206,13 @@ export default function LoginPage({ onForgotPassword, onSignUp }) {
           </form>
         </div>
 
+        {/* Footer */}
         <p className="mt-6 text-center text-xs text-slate-500">
           BaoTrack Transportation Monitoring System
+        </p>
+
+        <p className="mt-1 text-center text-xs font-medium text-slate-400">
+          © {new Date().getFullYear()} OusioThera. All rights reserved.
         </p>
       </div>
     </main>

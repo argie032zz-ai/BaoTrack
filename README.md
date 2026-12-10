@@ -1,6 +1,8 @@
 # BaoTrack
 ## Public Transportation Management System
 
+**Developed by OusioThera**
+
 BaoTrack is a web-based public transportation management system designed to organize and simplify transportation operations. It provides tools for managing routes, fares, vehicles, drivers, dispatch assignments, permits, passenger queues, and commuter concerns.
 
 The system supports five user roles: Administrator, Commuter, Dispatcher, TODA, and Driver. Each role has access to features based on its responsibilities.
@@ -141,6 +143,8 @@ Add the required configuration values based on the backend environment settings,
 - Administrator account credentials
 - Session secret
 - Server port
+- Cloudinary credentials
+- Email and notification service credentials, if enabled
 
 Keep your actual environment variables private. Never upload your `.env` file to GitHub.
 
@@ -271,10 +275,11 @@ BaoTrack implements the following security measures:
 
 ## 9. Deployment
 
-BaoTrack is designed for deployment using:
+BaoTrack is intended for deployment using:
 
 - **GitHub** – Source code repository.
 - **Railway** – Application hosting and MySQL database hosting.
+- **Cloudinary** – Cloud storage for dispute photo attachments.
 
 Production deployment requires proper environment configuration, database migration or import, session security settings, and persistent storage for uploaded files.
 
@@ -285,6 +290,7 @@ Production deployment requires proper environment configuration, database migrat
 | Description | Details |
 |---|---|
 | Project Name | BaoTrack |
+| Developed By | OusioThera |
 | Project Type | Web-Based Public Transportation Management System |
 | Frontend | React + Vite |
 | Backend | Node.js + Express.js |
@@ -295,3 +301,5 @@ Production deployment requires proper environment configuration, database migrat
 ---
 
 **BaoTrack – Making public transportation management more organized and accessible.**
+
+*An OusioThera project.*
