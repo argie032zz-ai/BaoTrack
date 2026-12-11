@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 import {
   Activity,
@@ -9,6 +9,7 @@ import {
   Route,
   Users,
   Wallet,
+  MapPin,
 } from "lucide-react";
 
 import {
@@ -22,6 +23,9 @@ import {
 } from "recharts";
 
 import { useTransport } from "../../context/TransportContext";
+
+const API_URL =
+  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function getId(value) {
   if (value && typeof value === "object") {
@@ -70,7 +74,9 @@ function StatCard({ title, value, description, icon: Icon, color }) {
         <div>
           <p className="text-sm text-slate-500">{title}</p>
 
-          <h2 className="mt-2 text-3xl font-bold text-slate-800">{value}</h2>
+          <h2 className="mt-2 text-3xl font-bold text-slate-800">
+            {value}
+          </h2>
 
           <p className="mt-1 text-xs text-slate-500">{description}</p>
         </div>
@@ -128,31 +134,80 @@ export default function AdminDashboard() {
     refreshData,
   } = useTransport();
 
+  const [terminals, setTerminals] = useState([]);
+  const [terminalLoading, setTerminalLoading] = useState(true);
+  const [terminalError, setTerminalError] = useState("");
+
+  const fetchTerminals = async () => {
+    try {
+      setTerminalLoading(true);
+      setTerminalError("");
+
+      const response = await fetch(`${API_URL}/terminals`, {
+        method: "GET",
+        credentials: "include",
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Unable to load registered terminals.",
+        );
+      }
+
+      setTerminals(
+        Array.isArray(data)
+          ? data
+          : Array.isArray(data.terminals)
+            ? data.terminals
+            : [],
+      );
+    } catch (error) {
+      setTerminalError(
+        error.message || "Unable to load registered terminals.",
+      );
+    } finally {
+      setTerminalLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchTerminals();
+  }, []);
+
+  const handleRefresh = async () => {
+    await Promise.allSettled([
+      Promise.resolve(refreshData?.()),
+      fetchTerminals(),
+    ]);
+  };
+
   const pendingDisputes = disputes.filter(
     (dispute) => String(dispute.status || "").toLowerCase() === "pending",
   ).length;
 
   const activePermits = permits.filter((permit) => {
-  const status = String(permit.status || "").toLowerCase();
+    const status = String(permit.status || "").toLowerCase();
 
-  if (status !== "active" && status !== "approved") {
-    return false;
-  }
+    if (status !== "active" && status !== "approved") {
+      return false;
+    }
 
-  if (!permit.expiry_date) {
-    return false;
-  }
+    if (!permit.expiry_date) {
+      return false;
+    }
 
-  const expiry = new Date(
-    `${permit.expiry_date}`.slice(0, 10) + "T23:59:59",
-  );
+    const expiry = new Date(
+      `${permit.expiry_date}`.slice(0, 10) + "T23:59:59",
+    );
 
-  if (Number.isNaN(expiry.getTime())) {
-    return false;
-  }
+    if (Number.isNaN(expiry.getTime())) {
+      return false;
+    }
 
-  return expiry >= new Date();
-}).length;
+    return expiry >= new Date();
+  }).length;
 
   const totalPassengers = queueLogs.reduce(
     (total, log) => total + Number(log.passenger_count || 0),
@@ -204,7 +259,8 @@ export default function AdminDashboard() {
       .slice(0, 5);
   }, [disputes]);
 
-  const hasErrors = Object.values(errors).some(Boolean);
+  const hasErrors =
+    Object.values(errors).some(Boolean) || Boolean(terminalError);
 
   return (
     <div className="min-h-screen bg-slate-50 p-4 sm:p-6 lg:p-8">
@@ -228,17 +284,22 @@ export default function AdminDashboard() {
 
           <button
             type="button"
-            onClick={refreshData}
-            disabled={loading}
+            onClick={handleRefresh}
+            disabled={loading || terminalLoading}
             className="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100 disabled:opacity-50"
           >
-            <RefreshCw size={17} className={loading ? "animate-spin" : ""} />
+            <RefreshCw
+              size={17}
+              className={
+                loading || terminalLoading ? "animate-spin" : ""
+              }
+            />
             Refresh Dashboard
           </button>
         </div>
 
         {/* Loading */}
-        {loading && (
+        {(loading || terminalLoading) && (
           <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-500">
             Loading dashboard information...
           </div>
@@ -263,6 +324,12 @@ export default function AdminDashboard() {
                         <strong>{key}:</strong> {message}
                       </li>
                     ))}
+
+                  {terminalError && (
+                    <li>
+                      <strong>Terminals:</strong> {terminalError}
+                    </li>
+                  )}
                 </ul>
               </div>
             </div>
@@ -270,13 +337,21 @@ export default function AdminDashboard() {
         )}
 
         {/* Summary cards */}
-        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <section className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
           <StatCard
             title="Registered Routes"
             value={routes.length}
             description="Available transportation routes"
             icon={Route}
             color="blue"
+          />
+
+          <StatCard
+            title="Registered Terminals"
+            value={terminalLoading ? "..." : terminals.length}
+            description="Registered transportation terminals"
+            icon={MapPin}
+            color="purple"
           />
 
           <StatCard
@@ -390,7 +465,9 @@ export default function AdminDashboard() {
         <section className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <div className="flex items-center justify-between border-b border-slate-100 p-5">
             <div>
-              <h2 className="font-semibold text-slate-800">Recent Disputes</h2>
+              <h2 className="font-semibold text-slate-800">
+                Recent Disputes
+              </h2>
 
               <p className="mt-1 text-xs text-slate-500">
                 Latest reported transportation issues
@@ -428,7 +505,8 @@ export default function AdminDashboard() {
 
                     const routeName = route
                       ? getRouteName(route)
-                      : dispute.route_id && typeof dispute.route_id === "object"
+                      : dispute.route_id &&
+                          typeof dispute.route_id === "object"
                         ? getRouteName(dispute.route_id)
                         : `Route ${routeId || "Unknown"}`;
 

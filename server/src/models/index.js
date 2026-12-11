@@ -1,6 +1,7 @@
 import { sequelize } from "../config/database.js";
 
 import User from "./User.js";
+import TodaGroup from "./TodaGroup.js";
 import Terminal from "./Terminal.js";
 import Route from "./Route.js";
 import Fare from "./Fare.js";
@@ -21,6 +22,27 @@ User.hasMany(PasswordResetOtp, {
 PasswordResetOtp.belongsTo(User, {
   foreignKey: "user_id",
   as: "user",
+});
+
+// TODA GROUP RELATIONSHIPS
+TodaGroup.hasMany(Terminal, {
+  foreignKey: "toda_group_id",
+  as: "terminals",
+});
+
+Terminal.belongsTo(TodaGroup, {
+  foreignKey: "toda_group_id",
+  as: "todaGroup",
+});
+
+TodaGroup.hasMany(Route, {
+  foreignKey: "toda_group_id",
+  as: "routes",
+});
+
+Route.belongsTo(TodaGroup, {
+  foreignKey: "toda_group_id",
+  as: "todaGroup",
 });
 
 // USER-VEHICLE RELATIONSHIP
@@ -75,7 +97,7 @@ Dispatch.belongsTo(User, {
   as: "dispatcher",
 });
 
-// USER RELATIONSHIPS
+// USER-DISPUTE RELATIONSHIPS
 User.hasMany(Dispute, {
   foreignKey: "reported_by",
   as: "disputes",
@@ -138,7 +160,7 @@ QueueLog.belongsTo(Terminal, {
   as: "terminal",
 });
 
-// VEHICLE RELATIONSHIPS
+// VEHICLE-PERMIT RELATIONSHIPS
 Vehicle.hasMany(Permit, {
   foreignKey: "vehicle_id",
   as: "permits",
@@ -149,10 +171,11 @@ Permit.belongsTo(Vehicle, {
   as: "vehicle",
 });
 
-// Export database connection and models.
+// EXPORT DATABASE CONNECTION AND MODELS
 export {
   sequelize,
   User,
+  TodaGroup,
   Terminal,
   Route,
   Fare,
@@ -167,6 +190,7 @@ export {
 export default {
   sequelize,
   User,
+  TodaGroup,
   Terminal,
   Route,
   Fare,

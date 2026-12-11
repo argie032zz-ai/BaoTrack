@@ -9,6 +9,7 @@ import routeRoutes from "./routeRoutes.js";
 import userRoutes from "./userRoutes.js";
 import vehicleRoutes from "./vehicleRoutes.js";
 import dispatchRoutes from "./dispatchRoutes.js";
+import terminalRoutes from "./terminalRoutes.js";
 
 const router = Router();
 
@@ -21,5 +22,6 @@ router.use("/routes", routeRoutes);
 router.use("/users", userRoutes);
 router.use("/vehicles", vehicleRoutes);
 router.use("/dispatches", dispatchRoutes);
+router.use("/terminals", terminalRoutes);
 
 export default router;

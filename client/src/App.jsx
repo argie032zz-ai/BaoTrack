@@ -89,20 +89,11 @@ function AppContent() {
   const [recoveryStep, setRecoveryStep] = useState("login");
   const [showProfile, setShowProfile] = useState(false);
 
-  const recovery = useState({
+  const [recoveryData, setRecoveryData] = useState({
     channel: "email",
     destination: "",
     resetToken: "",
   });
-
-  const [recoveryData, setRecoveryData] = recovery;
-
-  const normalizedRole = String(user?.role || "")
-    .trim()
-    .toLowerCase()
-    .replace(/[\s-]+/g, "_");
-
-  const isCommuter = normalizedRole === "commuter";
 
   const handleLogout = async () => {
     try {
@@ -219,22 +210,21 @@ function AppContent() {
                 </p>
               </div>
 
-              {isCommuter && (
-                <button
-                  type="button"
-                  onClick={() => setShowProfile((previous) => !previous)}
-                  className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition ${
-                    showProfile
-                      ? "border-[#d3d3ff] bg-[#d3d3ff] text-[#2e4540]"
-                      : "border-gray-200 text-gray-600 hover:bg-gray-50"
-                  }`}
-                >
-                  <UserCircle size={17} />
-                  <span className="hidden sm:inline">
-                    {showProfile ? "Dashboard" : "My Profile"}
-                  </span>
-                </button>
-              )}
+              {/* Available to every authenticated role */}
+              <button
+                type="button"
+                onClick={() => setShowProfile((previous) => !previous)}
+                className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition ${
+                  showProfile
+                    ? "border-[#d3d3ff] bg-[#d3d3ff] text-[#2e4540]"
+                    : "border-gray-200 text-gray-600 hover:bg-gray-50"
+                }`}
+              >
+                <UserCircle size={17} />
+                <span className="hidden sm:inline">
+                  {showProfile ? "Dashboard" : "My Profile"}
+                </span>
+              </button>
 
               <button
                 type="button"
@@ -248,10 +238,12 @@ function AppContent() {
           </div>
         </header>
 
-        {/* Dashboard or commuter profile */}
+        {/* Dashboard or profile */}
         <main className="mx-auto max-w-[1600px] p-4 sm:p-6 lg:p-8">
-          {isCommuter && showProfile ? (
-            <CommuterProfile onBack={() => setShowProfile(false)} />
+          {showProfile ? (
+            <CommuterProfile
+              onBack={() => setShowProfile(false)}
+            />
           ) : (
             <RoleDashboard user={user} />
           )}

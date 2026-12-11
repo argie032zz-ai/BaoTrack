@@ -4,12 +4,14 @@ import {
   Users,
   AlertTriangle,
   Bus,
+  Route,
 } from "lucide-react";
 
 import AdminDashboard from "./AdminDashboard";
 import AdminUsers from "./AdminUsers";
 import AdminDisputes from "./AdminDisputes";
 import AdminVehicles from "./AdminVehicles";
+import RouteTerminalManager from "../../components/admin/RouteTerminalManager";
 
 const adminPages = [
   {
@@ -31,6 +33,11 @@ const adminPages = [
     id: "vehicles",
     label: "Vehicle Management",
     icon: Bus,
+  },
+  {
+    id: "routes",
+    label: "Routes & Terminals",
+    icon: Route,
   },
 ];
 
@@ -71,6 +78,8 @@ export default function AdminPanel() {
       {activePage === "disputes" && <AdminDisputes />}
 
       {activePage === "vehicles" && <AdminVehicles />}
+
+      {activePage === "routes" && <RouteTerminalManager />}
     </div>
   );
 }
