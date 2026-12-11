@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
+
   server: {
     host: "0.0.0.0",
     allowedHosts: ["thinner-liver-helium.ngrok-free.dev"],
@@ -16,5 +17,12 @@ export default defineConfig({
         changeOrigin: true,
       },
     },
+  },
+
+  preview: {
+    host: "0.0.0.0",
+    allowedHosts: [
+      "dazzling-enchantment-production-832d4e0f.up.railway.app",
+    ],
   },
 });
