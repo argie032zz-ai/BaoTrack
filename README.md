@@ -115,7 +115,7 @@ Before installing BaoTrack, make sure the following software is installed:
 Clone the BaoTrack repository from GitHub:
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/argie032zz-ai/BaoTrack.git
 ```
 
 Navigate to the project directory:
