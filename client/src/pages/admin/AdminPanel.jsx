@@ -5,12 +5,14 @@ import {
   AlertTriangle,
   Bus,
   Route,
+  Wallet,
 } from "lucide-react";
 
 import AdminDashboard from "./AdminDashboard";
 import AdminUsers from "./AdminUsers";
 import AdminDisputes from "./AdminDisputes";
 import AdminVehicles from "./AdminVehicles";
+import AdminFares from "./AdminFares";
 import RouteTerminalManager from "../../components/admin/RouteTerminalManager";
 
 const adminPages = [
@@ -39,6 +41,11 @@ const adminPages = [
     label: "Routes & Terminals",
     icon: Route,
   },
+  {
+    id: "fares",
+    label: "Fare Management",
+    icon: Wallet,
+  },
 ];
 
 export default function AdminPanel() {
@@ -46,7 +53,6 @@ export default function AdminPanel() {
 
   return (
     <div className="space-y-6">
-      {/* Admin navigation */}
       <div className="flex flex-wrap gap-2 border-b border-slate-200 pb-3">
         {adminPages.map((page) => {
           const Icon = page.icon;
@@ -70,7 +76,6 @@ export default function AdminPanel() {
         })}
       </div>
 
-      {/* Active admin page */}
       {activePage === "dashboard" && <AdminDashboard />}
 
       {activePage === "users" && <AdminUsers />}
@@ -80,6 +85,8 @@ export default function AdminPanel() {
       {activePage === "vehicles" && <AdminVehicles />}
 
       {activePage === "routes" && <RouteTerminalManager />}
+
+      {activePage === "fares" && <AdminFares />}
     </div>
   );
 }
